@@ -1,0 +1,22 @@
+#Create Employee Table
+Use Students;
+CREATE TABLE Employee (Employee_ID INT PRIMARY KEY,Employee_Name VARCHAR(50),Age INT,Department VARCHAR(30),Salary DECIMAL(10,2));
+INSERT INTO Employee VALUES(101, 'Rahul', 25, 'IT', 30000),(102, 'Priya', 28, 'HR', 35000),(103, 'Arun', 30, 'Finance', 40000),(104, 'Sneha', 26, 'Marketing', 32000);
+SELECT * FROM Employee;
+DELIMITER //
+CREATE PROCEDURE EmployeeDetail(IN eid INT,Out EmpName Varchar(30))
+BEGIN
+    SELECT Employee_Id,Employee_Name FROM Employee WHERE Employee_ID = eid;
+END // 
+DELIMITER ;
+Call EmployeeDetail (101,@Name);
+#Insert Trigger
+CREATE TABLE Employee_Backup (Employee_ID INT PRIMARY KEY,Employee_Name VARCHAR(50),Age INT,Department VARCHAR(30),Salary DECIMAL(10,2));
+DELIMITER //
+CREATE TRIGGER Employee_ITrigger AFTER INSERT ON Employee FOR EACH ROW
+BEGIN
+ INSERT INTO Employee_Backup VALUES (NEW.Employee_ID,NEW.Employee_Name,New.Age,NEW.Department,New.Salary);
+END //
+DELIMITER ;
+Select * From Employee_Backup;
+INSERT INTO Employee VALUES(107, 'Krishna', 25, 'IT', 70000);
